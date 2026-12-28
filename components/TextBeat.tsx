@@ -50,7 +50,9 @@ export const TextBeat: React.FC<TextBeatProps> = ({ title, subtitle, scrollYProg
         y,
         pointerEvents: pointerEvents as any
       }}
-      className="absolute inset-0 flex flex-col items-center justify-center z-10 px-6 sm:px-12 text-center"
+      // Centred between the app store links at the top and the scroll cue at the
+      // bottom. `safe` keeps the title below the links on short screens.
+      className="absolute inset-0 flex flex-col items-center [justify-content:safe_center] z-10 px-6 sm:px-12 pt-[164px] sm:pt-[188px] pb-[130px] text-center"
     >
 
       <h2

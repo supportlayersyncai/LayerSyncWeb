@@ -6,6 +6,7 @@ import { Aurora, ConicHalo, Reveal } from '../components/site/Backgrounds';
 import { DeviceShowcase, type ShowcaseItem } from '../components/site/DeviceShowcase';
 import { useContact } from '../components/contact/ContactProvider';
 import { SYNC_ESTATE_URL } from '../lib/contact';
+import { StoreLinks } from '../components/sync-estate/StoreLinks';
 import {
   beyond,
   faq,
@@ -100,10 +101,12 @@ export const SyncEstate: React.FC = () => {
   return (
     <div className={`relative z-20 ${dark ? 'bg-[#050505]' : 'bg-[#f5f5f7]'}`}>
       {/* ===== HERO: narrative left, the VSL right ===== */}
-      <section className="relative pt-36 md:pt-48 pb-20 md:pb-28 px-4 md:px-6 overflow-hidden">
+      <section className="relative pt-20 sm:pt-28 md:pt-32 pb-20 md:pb-28 px-4 md:px-6 overflow-hidden">
         <Aurora accent="green" />
         <div className="max-w-7xl mx-auto relative z-10 grid lg:grid-cols-[1fr_1.15fr] gap-12 lg:gap-14 items-center">
           <div>
+            {/* First thing under the nav, so anyone here for the app can get it. */}
+            <StoreLinks className="mb-7 md:mb-10" />
             <Reveal>
               <img
                 src={dark ? '/sync-estate/lockup-reversed.svg' : '/sync-estate/lockup.svg'}
@@ -386,6 +389,7 @@ export const SyncEstate: React.FC = () => {
                 Already on SyncEstate?{' '}
                 <a href={`${SYNC_ESTATE_URL}/login`} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-orange">Log in</a>
               </p>
+              <StoreLinks className="mt-6 mx-auto" />
             </div>
           </div>
         </Reveal>

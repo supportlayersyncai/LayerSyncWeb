@@ -32,6 +32,13 @@ export const ENQUIRY_ENDPOINT =
 /** The SyncEstate product site. */
 export const SYNC_ESTATE_URL = env.VITE_SYNC_ESTATE_URL || 'https://syncrm.vercel.app';
 
+/**
+ * The SyncEstate app's public store listings. The App Store link leaves out
+ * the country, so Apple sends each visitor to their own storefront.
+ */
+export const APP_STORE_URL = 'https://apps.apple.com/app/syncestate/id6847585666';
+export const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=ai.layersync.syncestate';
+
 export const DEFAULT_MESSAGE = "Hi LayerSync! I'd like to talk about how you can help my business. Can we chat?";
 
 /** A wa.me link that opens a chat with LayerSync with the message typed in. */

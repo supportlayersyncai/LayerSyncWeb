@@ -12,7 +12,7 @@ export const hero = {
     eyebrow: 'SyncEstate · Built in Zimbabwe by LayerSync',
     lines: ['Run your agency', 'from your pocket.'] as const,
     sub: 'Leads, lettings, valuations, trust accounts and developments on one login. SyncEstate puts your whole operation on the phone in your hand, and the desk in your office.',
-    micro: 'Works on any phone today · Native iOS & Android apps coming soon',
+    micro: 'Free on iPhone & Android · Works in any browser',
 };
 
 export const tour = {
@@ -225,7 +225,7 @@ export const faq = {
     headline: ['Questions, ', 'answered.'] as Headline,
     items: [
         { q: 'Do I have to buy every module?', a: 'No. Each module is switched on separately and works on its own. Most agencies start with SynCRM and add more as they grow.' },
-        { q: 'Does it work on my phone?', a: 'Yes. SyncEstate runs in any modern phone browser and can be installed to your home screen. Native iOS and Android apps are coming soon.' },
+        { q: 'Does it work on my phone?', a: 'Yes. Download the SyncEstate app free from the App Store or Google Play and sign in with your agency’s login. It also runs in any modern phone browser.' },
         { q: 'Can I bring my existing data?', a: 'Yes. Import leads from CSV, your rental portfolio from Excel, and opening balances into SyncFinance.' },
         { q: 'Does it handle USD and ZiG?', a: 'Yes. Every amount carries its currency, and SyncFinance never mixes or converts them.' },
         { q: 'Can my landlords and tenants log in?', a: 'Yes, through invite-only portals. Tenants see their own lease, payments and repair requests; landlords see their own properties and statements.' },

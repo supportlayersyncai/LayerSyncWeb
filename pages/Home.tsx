@@ -15,6 +15,7 @@ import {
     MapPin,
 } from 'lucide-react';
 import { CTAButton, GhostLink, Eyebrow, SectionHeader } from '../components/site/Primitives';
+import { StoreLinks } from '../components/sync-estate/StoreLinks';
 
 export const Home: React.FC = () => {
     const { isDarkMode } = useOutletContext<{ isDarkMode: boolean }>();
@@ -70,7 +71,13 @@ export const Home: React.FC = () => {
                         range={[0.6, 0.9]}
                     />
 
-                    <motion.div style={{ opacity: indicatorOpacity }} className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-5">
+                    {/* The SyncEstate app, straight under the nav. */}
+                    <div className="absolute inset-x-0 top-[72px] sm:top-[100px] z-20 flex flex-col items-center gap-2 px-4">
+                        <p className="text-[12px] text-gray-600 dark:text-dark-text-secondary">Our estate agency app, SyncEstate, is out now</p>
+                        <StoreLinks />
+                    </div>
+
+                    <motion.div style={{ opacity: indicatorOpacity }} className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-5 [@media(max-height:640px)]:hidden">
                         <span className="text-[10px] uppercase tracking-[0.4em] text-gray-400 dark:text-dark-text-tertiary font-bold">Scroll to Explore</span>
                         <div className={`w-[1px] h-16 bg-gradient-to-b from-current opacity-30 to-transparent`} />
                     </motion.div>
