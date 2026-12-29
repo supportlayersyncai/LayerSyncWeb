@@ -394,9 +394,81 @@
         .group:hover .cta-arrow,
         .btn-glow:hover .cta-arrow { transform: translateX(4px); }
 
+        /* ===== App store buttons (components/sync-estate/StoreLinks) =====
+           The link is a 1px rim with a brand-coloured light circling it; the
+           face sits on top and carries the sheen. Only transforms and opacity
+           are animated, so it stays off the main thread. */
+        a.store-btn {
+            position: relative;
+            display: block;
+            overflow: hidden;
+            padding: 1px;
+            border-radius: 16px;
+            color: #fff;
+            background: #3a3a3d;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px -8px rgba(0, 0, 0, 0.35);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        a.store-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 120%;
+            aspect-ratio: 1;
+            margin: -60% 0 0 -60%;
+            background: conic-gradient(transparent 0 12%, #D36135 22%, #F8DDD1 25%, transparent 32% 62%, #7FB069 72%, #E2EED8 75%, transparent 82%);
+            animation: spin-slow 7s linear infinite;
+        }
+
+        .store-btn-face {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            background: linear-gradient(180deg, #2b2b2e 0%, #131315 55%, #0a0a0b 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        .store-btn-face::after {
+            content: '';
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 55%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08) 30%, rgba(255, 255, 255, 0.28) 50%, rgba(255, 255, 255, 0.08) 70%, transparent);
+            transform: translateX(-160%) skewX(-18deg);
+            animation: store-sheen 5s cubic-bezier(0.4, 0, 0.2, 1) 0.8s infinite;
+            pointer-events: none;
+        }
+
+        .store-btn-icon { transition: scale 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        /* The second button follows the first, so the light reads as one pass. */
+        .store-links > li { animation: store-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+        .store-links > li + li { animation-delay: 0.1s; }
+        .store-links > li + li .store-btn::before { animation-delay: -3.5s; }
+        .store-links > li + li .store-btn-face::after { animation-delay: 1.15s; }
+
+        a.store-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 24px rgba(211, 97, 53, 0.28), 0 0 48px rgba(127, 176, 105, 0.18), 0 14px 32px -10px rgba(0, 0, 0, 0.45);
+        }
+        a.store-btn:hover .store-btn-icon { scale: 1.1; }
+        a.store-btn:active { transform: translateY(0) scale(0.98); }
+        a.store-btn:focus-visible { outline: 2px solid #D36135; outline-offset: 3px; }
+
+        @keyframes store-sheen {
+            0%        { transform: translateX(-160%) skewX(-18deg); }
+            28%, 100% { transform: translateX(260%) skewX(-18deg); }
+        }
+        @keyframes store-in {
+            from { opacity: 0; transform: translateY(8px); }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .animate-drift, .aurora-bg, .bg-grid, .animate-spin-slow,
-            .animate-marquee-up, .animate-float, .ambient-glow, .text-shimmer {
+            .animate-marquee-up, .animate-float, .ambient-glow, .text-shimmer,
+            .store-links > li, a.store-btn::before, .store-btn-face::after {
                 animation: none !important;
             }
         }
