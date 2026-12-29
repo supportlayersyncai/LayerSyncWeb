@@ -45,7 +45,7 @@ export const Footer: React.FC<FooterProps> = ({ isDarkMode }) => {
             <ul className="space-y-4">
               <li><button type="button" onClick={() => openContact({ cta: 'footer' })} className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors">WhatsApp us</button></li>
               <li><Link to="/contact" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors">Book a diagnostic</Link></li>
-              <li><a href="mailto:support@layersyncai.com" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors">support@layersyncai.com</a></li>
+              <li><a href="mailto:support@layersyncai.com" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors">support@<wbr />layersyncai.com</a></li>
               <li><a href={`tel:${PHONE_E164}`} className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors">{PHONE_DISPLAY}</a></li>
               <li><span className="text-sm text-gray-600 dark:text-gray-400">Harare, Zimbabwe</span></li>
             </ul>
